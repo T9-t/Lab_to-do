@@ -34,7 +34,7 @@ npm run preview
 
 ### Описание способа публикации
 
-- Ссылка на просмотр: https://vercel.com/api/toolbar/link/todo-git-lab-10-t9-b05a.vercel.app?via=active-branches&page=/
+- Ссылка на просмотр: https://todo-git-lab-10-t9-b05a.vercel.app/
 - Сайт опубликован на Vercel
 
 Аккаунт пользователя с уже имеющимися задачами:
