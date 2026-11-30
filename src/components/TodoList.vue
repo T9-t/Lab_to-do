@@ -1,11 +1,13 @@
 <template>
   <section class="mt-todo-sec-mt" aria-labelledby="todo-list-title">
-    <h2
-      id="todo-list-title"
-      class="text-todo-sec-title m-0 mb-todo-sec-title-mb text-text font-bold"
-    >
-      Список задач
-    </h2>
+    <div class="flex items-center justify-between mb-2">
+      <h2
+        id="todo-list-title"
+        class="text-todo-sec-title m-0 text-text font-bold"
+      >
+        {{ heading }} ({{ tasks.length }})
+      </h2>
+    </div>
 
     <ul v-if="tasks.length > 0" class="flex flex-col gap-task-gap">
       <TodoItem
@@ -19,8 +21,11 @@
       />
     </ul>
 
-    <div v-else class="text-muted text-center py-4">
-      Список задач пуст или ничего не найдено
+    <div
+      v-else
+      class="text-muted text-center py-6 border border-dashed border-border rounded-btn"
+    >
+      {{ emptyMessage }}
     </div>
   </section>
 </template>
@@ -28,11 +33,19 @@
 <script setup lang="ts">
 import { ref, onBeforeUpdate } from 'vue'
 import TodoItem from './TodoItem.vue'
-import type { TodoItem as TodoItemType } from '../types/todo'
+import type { TodoItem as TodoItemType } from '../domain/todo'
 
-defineProps<{
-  tasks: TodoItemType[]
-}>()
+withDefaults(
+  defineProps<{
+    tasks: TodoItemType[]
+    heading?: string
+    emptyMessage?: string
+  }>(),
+  {
+    heading: 'Список задач',
+    emptyMessage: 'Список задач пуст или ничего не найдено'
+  }
+)
 
 defineEmits<{
   'toggle-task': [id: TodoItemType['id']]
